@@ -1,7 +1,7 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const GreenhouseApp());
 
@@ -12,7 +12,7 @@ class GreenhouseApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Розумна теплиця',
+      title: 'Р РѕР·СѓРјРЅР° С‚РµРїР»РёС†СЏ',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF247D59)),
         scaffoldBackgroundColor: const Color(0xFFF1F6F2),
@@ -61,7 +61,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
       Duration(milliseconds: 350 + _random.nextInt(750)),
     );
     if (_mode == DemoMode.error) {
-      throw StateError('Демонстраційна помилка отримання даних');
+      throw StateError('Р”РµРјРѕРЅСЃС‚СЂР°С†С–Р№РЅР° РїРѕРјРёР»РєР° РѕС‚СЂРёРјР°РЅРЅСЏ РґР°РЅРёС…');
     }
     return value;
   }
@@ -123,10 +123,10 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF176143),
         foregroundColor: Colors.white,
-        title: const Text('Розумна теплиця'),
+        title: const Text('Р РѕР·СѓРјРЅР° С‚РµРїР»РёС†СЏ'),
         actions: [
           IconButton(
-            tooltip: 'Повторне завантаження',
+            tooltip: 'РџРѕРІС‚РѕСЂРЅРµ Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ',
             icon: const Icon(Icons.refresh),
             onPressed: _reload,
           ),
@@ -142,7 +142,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Завантажуємо показники теплиці…'),
+                  Text('Р—Р°РІР°РЅС‚Р°Р¶СѓС”РјРѕ РїРѕРєР°Р·РЅРёРєРё С‚РµРїР»РёС†С–вЂ¦'),
                 ],
               ),
             );
@@ -150,15 +150,15 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
           if (initial.hasError) {
             return _statePanel(
               Icons.wifi_off,
-              'Помилка завантаження',
+              'РџРѕРјРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ',
               '${initial.error}',
             );
           }
           if (!initial.hasData) {
             return _statePanel(
               Icons.inbox_outlined,
-              'Дані відсутні',
-              'Спробуйте оновити показники.',
+              'Р”Р°РЅС– РІС–РґСЃСѓС‚РЅС–',
+              'РЎРїСЂРѕР±СѓР№С‚Рµ РѕРЅРѕРІРёС‚Рё РїРѕРєР°Р·РЅРёРєРё.',
             );
           }
           if (_current == null) {
@@ -203,25 +203,25 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
                     final narrow = constraints.maxWidth < 620;
                     final cards = [
                       _sensorCard(
-                        'Температура',
-                        '${reading.temperature.toStringAsFixed(1)} °C',
-                        'Норма: до 30 °C',
+                        'РўРµРјРїРµСЂР°С‚СѓСЂР°',
+                        '${reading.temperature.toStringAsFixed(1)} В°C',
+                        'РќРѕСЂРјР°: РґРѕ 30 В°C',
                         Icons.thermostat,
                         reading.temperature > 30,
                         _history.map((v) => v.temperature).toList(),
                       ),
                       _sensorCard(
-                        'Вологість',
+                        'Р’РѕР»РѕРіС–СЃС‚СЊ',
                         '${reading.humidity.toStringAsFixed(0)} %',
-                        'Норма: від 40 %',
+                        'РќРѕСЂРјР°: РІС–Рґ 40 %',
                         Icons.water_drop_outlined,
                         reading.humidity < 40,
                         _history.map((v) => v.humidity).toList(),
                       ),
                       _sensorCard(
-                        'Освітленість',
-                        '${reading.light.toStringAsFixed(0)} лк',
-                        'Норма: до 900 лк',
+                        'РћСЃРІС–С‚Р»РµРЅС–СЃС‚СЊ',
+                        '${reading.light.toStringAsFixed(0)} Р»Рє',
+                        'РќРѕСЂРјР°: РґРѕ 900 Р»Рє',
                         Icons.wb_sunny_outlined,
                         reading.light > 900,
                         _history.map((v) => v.light).toList(),
@@ -249,7 +249,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
                         child: Row(children: [
                           Icon(Icons.warning_amber_rounded, color: Color(0xFFB94E25)),
                           SizedBox(width: 10),
-                          Expanded(child: Text('Увага! Один або кілька показників вийшли за встановлені межі.')),
+                          Expanded(child: Text('РЈРІР°РіР°! РћРґРёРЅ Р°Р±Рѕ РєС–Р»СЊРєР° РїРѕРєР°Р·РЅРёРєС–РІ РІРёР№С€Р»Рё Р·Р° РІСЃС‚Р°РЅРѕРІР»РµРЅС– РјРµР¶С–.')),
                         ]),
                       ),
                     ),
@@ -258,11 +258,11 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
                   FilledButton.icon(
                     onPressed: () => setState(() => _paused = !_paused),
                     icon: Icon(_paused ? Icons.play_arrow : Icons.pause),
-                    label: Text(_paused ? 'Продовжити моніторинг' : 'Пауза'),
+                    label: Text(_paused ? 'РџСЂРѕРґРѕРІР¶РёС‚Рё РјРѕРЅС–С‚РѕСЂРёРЅРі' : 'РџР°СѓР·Р°'),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Оновлення кожні 1,5 секунди · ${_paused ? 'пауза' : 'онлайн'}',
+                    'РћРЅРѕРІР»РµРЅРЅСЏ РєРѕР¶РЅС– 1,5 СЃРµРєСѓРЅРґРё В· ${_paused ? 'РїР°СѓР·Р°' : 'РѕРЅР»Р°Р№РЅ'}',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey.shade700),
                   ),
@@ -291,7 +291,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
           FilledButton.icon(
             onPressed: _reload,
             icon: const Icon(Icons.refresh),
-            label: const Text('Спробувати знову'),
+            label: const Text('РЎРїСЂРѕР±СѓРІР°С‚Рё Р·РЅРѕРІСѓ'),
           ),
           const SizedBox(height: 10),
           _demoControls(),
@@ -302,7 +302,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
 
   Widget _topStatus(bool alert) => Row(children: [
     Expanded(
-      child: Text('Панель моніторингу', style: Theme.of(context).textTheme.titleLarge?.copyWith(
+      child: Text('РџР°РЅРµР»СЊ РјРѕРЅС–С‚РѕСЂРёРЅРіСѓ', style: Theme.of(context).textTheme.titleLarge?.copyWith(
         fontWeight: FontWeight.bold,
         color: const Color(0xFF174A35),
       )),
@@ -310,7 +310,7 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
     Chip(
       avatar: Icon(alert ? Icons.warning_amber : Icons.check_circle,
           color: alert ? Colors.deepOrange : const Color(0xFF228257), size: 18),
-      label: Text(alert ? 'Попередження' : 'У нормі'),
+      label: Text(alert ? 'РџРѕРїРµСЂРµРґР¶РµРЅРЅСЏ' : 'РЈ РЅРѕСЂРјС–'),
     ),
   ]);
 
@@ -347,16 +347,16 @@ class _GreenhouseDashboardState extends State<GreenhouseDashboard> {
 
   Widget _demoControls() {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Режими для перевірки та скриншотів',
+      const Text('Р РµР¶РёРјРё РґР»СЏ РїРµСЂРµРІС–СЂРєРё С‚Р° СЃРєСЂРёРЅС€РѕС‚С–РІ',
           style: TextStyle(fontSize: 12, color: Colors.black54)),
       const SizedBox(height: 6),
       Wrap(spacing: 8, children: [
         for (final mode in DemoMode.values)
           ChoiceChip(
             label: Text(switch (mode) {
-              DemoMode.normal => 'Дані',
-              DemoMode.empty => 'Порожньо',
-              DemoMode.error => 'Помилка',
+              DemoMode.normal => 'Р”Р°РЅС–',
+              DemoMode.empty => 'РџРѕСЂРѕР¶РЅСЊРѕ',
+              DemoMode.error => 'РџРѕРјРёР»РєР°',
             }),
             selected: _mode == mode,
             onSelected: (_) {
